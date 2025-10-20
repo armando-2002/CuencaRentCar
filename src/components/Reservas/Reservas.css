@@ -1,0 +1,50 @@
+.reservas-container {
+  padding: 20px;
+}
+
+.reservas-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.reservas-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.reservas-card {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.reservas-card:hover {
+  transform: translateY(-5px);
+}
+
+@media (min-width: 768px) {
+  .reservas-card {
+    width: calc(33.333% - 16px); /* 3 por fila con gutter */
+    margin-right: 16px;
+    margin-bottom: 16px;
+  }
+  .reservas-row {
+    margin-right: -16px; /* Compensa el gutter */
+  }
+}
+
+@media (max-width: 768px) {
+  .reservas-card {
+    margin-bottom: 16px;
+  }
+}
+
+/* Opcional: detalle modal imagen si existiera */
+.detalle-img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
