@@ -61,14 +61,6 @@ background: linear-gradient(135deg, #023F7A 0%, #0093B3 100%);
   border-color: #40a9ff;
 }
 
-/* Link de "¿Olvidaste tu contraseña?" */
-.forgot-password {
-  display: inline-block;
-  font-size: 13px;
-  color: #1890ff;
-  cursor: pointer;
-}
-
 .forgot-password:hover {
   text-decoration: underline;
 }

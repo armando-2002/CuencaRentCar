@@ -1,32 +1,90 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { getUsuarios,eliminarUsuario } from '../../store/usuarios/thunks';
+
+import React, { useEffect, useState } from 'react';
 import UsuariosView from './UsuariosView';
+import UsuariosService from '../../services/usuariosService';
+import { message } from 'antd';
+
+const usuariosService = new UsuariosService();
 
 const UsuariosPage = () => {
-  const dispatch = useDispatch();
-  const { usuarios, loading, error } = useSelector(state => state.usuarios);
+  const [usuarios, setUsuarios] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    dispatch(getUsuarios());
-  }, [dispatch]);
 
-  const handleEliminar = (id) => {
-    if (window.confirm('¿Está seguro de eliminar este usuario?')) {
-      dispatch(eliminarUsuario(id));
+  const cargarUsuarios = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const datos = await usuariosService.ObtenerUsuarios();
+      console.log("Usuarios cargados:", datos);
+      setUsuarios(datos);
+    } catch (err) {
+      console.error(err);
+      setError('No se pudieron cargar los usuarios.');
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleEditar = (usuario) => {
-    // Por ahora solo mostramos alert; luego podrías abrir un modal con formulario
-    alert(`Editar usuario: ${usuario.IdCliente || usuario.id}`);
+  useEffect(() => {
+    cargarUsuarios();
+  }, []);
+
+
+  const handleCrear = async (usuario) => {
+    try {
+      setLoading(true);
+      await usuariosService.CrearUsuario(usuario);
+      message.success('Usuario creado correctamente');
+      await cargarUsuarios();
+      return true;
+    } catch (err) {
+      console.error(err);
+      message.error('Error al crear el usuario');
+      return false;
+    } finally {
+      setLoading(false);
+    }
   };
 
+
+  const handleEditar = async (usuario) => {
+    try {
+      setLoading(true);
+      await usuariosService.ActualizarUsuario(usuario);
+      message.success('Usuario actualizado correctamente');
+      await cargarUsuarios();
+      return true;
+    } catch (err) {
+      console.error(err);
+      message.error('Error al actualizar el usuario');
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEliminar = async (id) => {
+    try {
+      setLoading(true);
+      const resultado = await usuariosService.EliminarUsuario(id);
+      await cargarUsuarios();
+      return true;
+    } catch (err) {
+      console.error(err);
+     
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <UsuariosView
       usuarios={usuarios}
       loading={loading}
       error={error}
+      onCrear={handleCrear}
       onEditar={handleEditar}
       onEliminar={handleEliminar}
     />

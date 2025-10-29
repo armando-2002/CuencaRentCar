@@ -1,0 +1,104 @@
+/* ======== CONTENEDOR PRINCIPAL ======== */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1e90ff 0%, #6a11cb 100%);
+  padding: 20px;
+}
+
+/* ======== TARJETA ======== */
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  padding: 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.register-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* ======== TÍTULOS Y TEXTOS ======== */
+.register-title {
+  text-align: center;
+  font-weight: 700;
+  color: #1e90ff;
+  margin-bottom: 6px;
+}
+
+.register-subtitle {
+  display: block;
+  text-align: center;
+  color: #666;
+  margin-bottom: 28px;
+}
+
+/* ======== FORMULARIO ======== */
+.register-form .ant-form-item {
+  margin-bottom: 18px;
+}
+
+.register-form input {
+  border-radius: 8px;
+}
+
+.register-form input:hover,
+.register-form input:focus {
+  border-color: #1e90ff !important;
+  box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.2);
+}
+
+/* ======== BOTÓN ======== */
+.register-button {
+  background-color: #1e90ff;
+  border: none;
+  border-radius: 8px;
+  height: 45px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.register-button:hover {
+  background-color: #0f78d4 !important;
+  transform: scale(1.02);
+}
+
+/* ======== DIVIDER Y ENLACES ======== */
+.register-form .ant-divider {
+  margin: 20px 0;
+}
+
+.register-form .ant-typography {
+  text-align: center;
+}
+
+.register-form a {
+  color: #1e90ff;
+  transition: color 0.3s ease;
+}
+
+.register-form a:hover {
+  color: #0f78d4;
+  text-decoration: underline;
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 480px) {
+  .register-card {
+    padding: 24px;
+  }
+
+  .register-title {
+    font-size: 22px;
+  }
+
+  .register-subtitle {
+    font-size: 14px;
+  }
+}

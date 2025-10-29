@@ -14,6 +14,7 @@ export default function usuarioReducer(state = initialState, action) {
     case types.CREATE_USUARIO_REQUEST:
     case types.UPDATE_USUARIO_REQUEST:
     case types.LOGIN_REQUEST:
+    case types.DELETE_USUARIO_REQUEST:
       return {
         ...state,
         loading: true,
@@ -35,14 +36,27 @@ export default function usuarioReducer(state = initialState, action) {
       };
 
     case types.UPDATE_USUARIO_SUCCESS:
+  return {
+    ...state,
+    loading: false,
+    usuarios: state.usuarios.map(u =>
+      u.IdUsuario === action.payload.IdUsuario 
+        ? action.payload
+        : u
+    )
+  };
+  case types.DELETE_USUARIO_SUCCESS:
+  return {
+    ...state,
+    loading: false,
+    usuarios: state.usuarios.filter(u => u.IdUsuario !== action.payload)
+  };
+
+      case types.DELETE_USUARIO_FAILURE:
       return {
         ...state,
         loading: false,
-        usuarios: state.usuarios.map(u =>
-          (u.IdCliente || u.id) === (action.payload.IdCliente || action.payload.id)
-            ? action.payload
-            : u
-        )
+        error: action.payload
       };
 
     case types.LOGIN_SUCCESS:

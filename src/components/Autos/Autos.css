@@ -1,62 +1,170 @@
+/* Autos.css - VERSIÓN MEJORADA */
 .autos-container {
-  padding: 20px;
+  padding: 24px;
+  background: #f5f5f5;
+  min-height: 100vh;
 }
 
 .autos-header {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.autos-header h2 {
+  margin: 0;
+  color: #1890ff;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.autos-grid {
+  margin: 0 -8px;
+}
+
+.auto-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  border: none;
+  height: 100%;
+}
+
+.auto-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.card-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.auto-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.auto-card:hover .auto-image {
+  transform: scale(1.05);
+}
+
+.card-badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.auto-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #1f1f1f;
+}
+
+.auto-placa, .auto-year, .auto-price {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.auto-features {
+  margin: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.auto-descripcion {
+  margin: 12px 0 0 0;
+  font-size: 13px;
+  color: #888;
+  line-height: 1.4;
+}
+
+/* Modal Detalles */
+.detalles-completos {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.detalle-imagen-container {
+  text-align: center;
   margin-bottom: 20px;
 }
 
-.autos-row {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.autos-card {
+.detalle-imagen {
   width: 100%;
-  transition: transform 0.2s;
+  max-width: 400px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.autos-card:hover {
-  transform: translateY(-5px);
+.detalle-info h4 {
+  color: #1890ff;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
 }
 
+.detalle-descripcion {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.detalle-descripcion h4 {
+  color: #1890ff;
+  margin-bottom: 8px;
+}
+
+/* Estados */
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 16px;
+  color: #666;
+}
+
+.error {
+  text-align: center;
+  padding: 40px;
+  color: #ff4d4f;
+  background: #fff2f0;
+  border-radius: 8px;
+  margin: 20px;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-  .autos-card {
+  .autos-container {
+    padding: 16px;
+  }
+  
+  .autos-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .auto-card {
     margin-bottom: 16px;
   }
 }
-.autos-container {
-  padding: 20px;
-}
-
-.autos-header {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 20px;
-}
-
-.autos-card {
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  transition: transform 0.2s ease;
-}
-
-.autos-card:hover {
-  transform: translateY(-5px);
-}
-
-.auto-img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-
-.detalle-img {
-  width: 100%;
-  border-radius: 10px;
-  margin-bottom: 15px;
-}
-

@@ -28,7 +28,12 @@ import {
   TwitterOutlined,
   LinkedinOutlined
 } from '@ant-design/icons';
+import { getAuth } from '../../services/auth';
 
+const auth = getAuth();
+if (auth) {
+  console.log('Usuario logueado:', auth.userName, auth.userId);
+}
 const { Title, Paragraph, Text } = Typography;
 
 const HomeView = () => {
@@ -74,17 +79,11 @@ const HomeView = () => {
       }
     ],
     contacto: {
-      telefono: "+593 989015186",
+      telefono: "+593 958832936",
       email: "cuentarentcar@gmail.com",
-      direccion: "Av. Amazonas N24-03 y Colón, Quito, Ecuador",
+      direccion: "Av. Orellana E4-431 y Juan León Mera, junto al hotel Marriot.",
       horario: "Lunes a Viernes: 8:00 AM - 6:00 PM | Sábados: 9:00 AM - 2:00 PM"
     },
-    redesSociales: [
-      { nombre: "Facebook", url: "https://facebook.com", icono: "facebook" },
-      { nombre: "Instagram", url: "https://instagram.com", icono: "instagram" },
-      { nombre: "Twitter", url: "https://twitter.com", icono: "twitter" },
-      { nombre: "LinkedIn", url: "https://linkedin.com", icono: "linkedin" }
-    ]
   };
 
   const iconMap = {
@@ -105,7 +104,6 @@ const HomeView = () => {
   return (
     <div className="home-container">
       
-      {/* Hero Section */}
       <div className="hero-section">
         <Title level={1} className="hero-title">
           {empresaInfo.nombre}
@@ -125,7 +123,7 @@ const HomeView = () => {
           
             size="large" 
             className="hero-button"
-            onClick={() => window.open('https://wa.link/hs2blq', '_blank')}
+            onClick={() => window.open('https://wa.link/0an2d8', '_blank')}
           >
             Contáctanos
           </Button>
@@ -150,7 +148,6 @@ const HomeView = () => {
         ))}
       </Row>
 
-      {/* Misión y Visión */}
       <Row gutter={[24, 24]} style={{ marginBottom: '48px' }}>
         <Col xs={24} lg={12}>
           <Card title={<Title level={3}>Nuestra Misión</Title>} className="mision-card">
@@ -164,7 +161,6 @@ const HomeView = () => {
         </Col>
       </Row>
 
-      {/* Valores */}
       <Card 
         title={<Title level={3}>Nuestros Valores</Title>} 
         className="valores-container"
@@ -197,8 +193,6 @@ const HomeView = () => {
           </Col>
         ))}
       </Row>
-
-      {/* Contacto */}
       <Card 
         title={<Title level={2} style={{ textAlign: 'center' }}>Contáctanos</Title>} 
         className="contact-card"
@@ -222,22 +216,6 @@ const HomeView = () => {
                 <ClockCircleOutlined className="contact-icon" />
                 <Text className="contact-info">{empresaInfo.contacto.horario}</Text>
               </div>
-            </Space>
-          </Col>
-          <Col xs={24} md={12}>
-            <Title level={4}>Síguenos en Redes Sociales</Title>
-            <Space size="large" style={{ marginTop: '20px' }}>
-              {empresaInfo.redesSociales.map((red, index) => (
-                <a
-                  key={index}
-                  href={red.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-icon"
-                >
-                  {iconMap[red.icono]}
-                </a>
-              ))}
             </Space>
           </Col>
         </Row>

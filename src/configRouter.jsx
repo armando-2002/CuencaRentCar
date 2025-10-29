@@ -7,8 +7,8 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ReservasPage from './components/Reservas/ReservasPage';
 import HomePage from './components/Home/HomePage';
-
-// Layout para páginas con Navbar y Footer
+import RegisterPage from './components/Register/RegisterPage';
+import CarritoDetallePage from './components/CarritoDetalle/CarritoDetallePage';
 const MainLayout = ({ children }) => {
   return (
     <div className="app-layout">
@@ -21,43 +21,76 @@ const MainLayout = ({ children }) => {
   );
 };
 
+const ProtectedRoute = ({ children }) => {
+  const authData = JSON.parse(localStorage.getItem('auth') || '{}');
+  const isAuthenticated = authData.isAuthenticated && 
+    (Date.now() - authData.timestamp < authData.expiresIn);
+  
+  if (authData.isAuthenticated && !isAuthenticated) {
+    console.log(' Sesión expirada, limpiando...');
+    localStorage.removeItem('auth');
+  }
+  
+  return isAuthenticated ? children : <Navigate to="/login" replace />;
+};
+
+const RootRedirect = () => {
+  const authData = JSON.parse(localStorage.getItem('auth') || '{}');
+  const isAuthenticated = authData.isAuthenticated && 
+    (Date.now() - authData.timestamp < authData.expiresIn);
+  
+  return isAuthenticated ? 
+    <Navigate to="/home" replace /> : 
+    <Navigate to="/login" replace />;
+};
+
 const ConfigRouter = () => {
   return (
     <Router>
       <Routes>
-        {/* Ruta de Login SIN Navbar */}
         <Route path="/login" element={<LoginPage />} />
-        
-        {/* Rutas CON Navbar y Footer */}
+        <Route path="/register" element={<RegisterPage />} /> 
         <Route path="/usuarios" element={
-          <MainLayout>
-            <UsuariosPage />
-          </MainLayout>
+          <ProtectedRoute>
+            <MainLayout>
+              <UsuariosPage />
+            </MainLayout>
+          </ProtectedRoute>
         } />
         
         <Route path="/autos" element={
-          <MainLayout>
-            <AutosPage />
-          </MainLayout>
+          <ProtectedRoute>
+            <MainLayout>
+              <AutosPage />
+            </MainLayout>
+          </ProtectedRoute>
         } />
         
         <Route path="/reservas" element={
-          <MainLayout>
-            <ReservasPage />
-          </MainLayout>
+          <ProtectedRoute>
+            <MainLayout>
+              <ReservasPage />
+            </MainLayout>
+          </ProtectedRoute>
         } />
         
         <Route path="/home" element={
-          <MainLayout>
-            <HomePage />
-          </MainLayout>
+          <ProtectedRoute>
+            <MainLayout>
+              <HomePage />
+            </MainLayout>
+          </ProtectedRoute>
         } />
+        <Route path="/carrito" element={
+          <ProtectedRoute>
+            <MainLayout>
+              <CarritoDetallePage />
+            </MainLayout>
+          </ProtectedRoute>
+        } /> 
         
-        {/* Redirigir la raíz al login */}
-        <Route path="/" element={<Navigate to="/home" replace />} />
-        
-        {/* Cualquier otra ruta redirige al login */}
-        <Route path="*" element={<Navigate to="/home" replace />} />
+        <Route path="/" element={<RootRedirect />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </Router>
   );

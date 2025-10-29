@@ -1,9 +1,9 @@
 import logo from './logo.svg';
 import './App.css';
 import ConfigRouter from './configRouter';
-import 'antd/dist/reset.css';
-
+import { useActivityTimeout } from './services/auth';
 function App() {
+   useActivityTimeout();
    return <ConfigRouter />;
 }
 
